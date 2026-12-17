@@ -2,8 +2,8 @@ extends Node2D
 class_name GameManager
 
 #region Exports
-## Reference to the room generator
-@export var room_generator: RoomGenerator
+## Reference to the sector generator
+@export var sector_generator: SectorGenerator
 ## Reference to the Player placer
 @export var room_player_placer: RoomPlayerPlacer
 ## Reference to the room enemy filler
@@ -20,8 +20,8 @@ var room_data: RoomData
 ## before starting the next Script.
 func _ready() -> void:
 	## Generate a new Room
-	room_generator.begin_generating()
-	await room_generator.completed_generation
+	sector_generator.begin_generating()
+	await sector_generator.completed_generation
 	
 	## The Player is moved to the room's entrance
 	room_player_placer.begin_placing_player()

@@ -4,4 +4,4 @@ extends Node
 ## like the global tile size.
 
 ## Tile size, consistent accross the whole game
-const TILE_SIZE: int = 16
+const TILE_SIZE: int = 128

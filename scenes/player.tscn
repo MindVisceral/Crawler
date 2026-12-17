@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bovwus4c3q7bh"]
+
+[ext_resource type="Script" uid="uid://b54s2y38c32j8" path="res://scenes/player.gd" id="1_sweqy"]
+[ext_resource type="PackedScene" uid="uid://xu6sgg04qsjl" path="res://entity.tscn" id="1_x3wgy"]
+[ext_resource type="Texture2D" uid="uid://b34n0s02budxf" path="res://icon.svg" id="3_6t5aa"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vgqql"]
+atlas = ExtResource("3_6t5aa")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_afpow"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vgqql")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Player" unique_id=1570436374 instance=ExtResource("1_x3wgy")]
+script = ExtResource("1_sweqy")
+instant_turn = false
+max_health = 100
+damage_value = 5
+
+[node name="Sprite" parent="." index="0" unique_id=1647545470]
+position = Vector2(64, 64)
+sprite_frames = SubResource("SpriteFrames_afpow")
+autoplay = "default"
+
+[node name="Camera" type="Camera2D" parent="." index="3" unique_id=680646731]
+position = Vector2(64, 66)
+enabled = false

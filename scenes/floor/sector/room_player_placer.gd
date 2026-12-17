@@ -18,9 +18,9 @@ class_name RoomPlayerPlacer
 
 ## Called by GameManager when all previous steps are done
 func begin_placing_player() -> void:
-	## Add Player to dict of Entities, place it on the start Tile
+	## Add Player to dict of Entities, place it on the start Tile in data form
 	room_data.room_entities[RoomManager.room_data.room_start_point] = player
-	## Physically place the Player where it should be
+	## Physically move the Player where it should be
 	## HERE: This can be changed to not always place the Player at the Room start point!
 	player.place_entity_at_tile(RoomManager.room_data.room_start_point)
 	

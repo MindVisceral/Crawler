@@ -29,7 +29,7 @@ var enemies_dict: Dictionary[Vector2i, Entity] = {}
 ## Called by GameManager when generating a base room is done
 func begin_filling_room() -> void:
 	## First, make a Queue of Enemies to spawn
-	enemy_amount *= random_amount_multiplier + randf() * (random_amount_multiplier - 1.0);
+	enemy_amount *= int(random_amount_multiplier + randf() * (random_amount_multiplier - 1.0));
 	var enemies: Array[Enemy]
 	for en: int in enemy_amount:
 		## Pick a random type of an Enemy from enemy_types
